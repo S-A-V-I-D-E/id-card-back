@@ -40,7 +40,7 @@ el alcance:
 | Requerimiento o grupo | Prerrequisito / decisión | Puede comenzar en paralelo |
 | --- | --- | --- |
 | RF-001 a RF-007 y RDBA-001, 002, 009, 011, 012 | Revisar el ER de personas, campos obligatorios, catálogos y unicidad de tipo/número de documento. | Diseño del esquema de carnés; estructura inicial de NestJS y UI estática. |
-| RF-008 a RF-024 y RDBA-004 a 007, 009 a 012 | Acordar contrato de `CARNETS`, estados, historial, plantilla e identificador. Confirmar con Violeth la regla de un carné activo antes de fijar la restricción. | Diseño de personas; scaffolding de backend/frontend. |
+| RF-008 a RF-024 y RDBA-004 a 007, 009 a 012 | Acordar contrato de `CARNETS`, estados, historial, plantilla e identificador; aplicar la regla de un solo carné activo por persona. | Diseño de personas; scaffolding de backend/frontend. |
 | RF-048 a RF-051 | Acordar entidades usuario/rol, estrategia de autenticación y datos iniciales. | Diseño de personas y carnés; prototipos de pantallas. |
 | RF-001 a RF-005 (API) | Modelo de personas y migración inicial aprobados. | API de carnés puede preparar su estructura sin cerrar relaciones pendientes. |
 | RF-008 a RF-011, RF-018 a RF-024 (API) | Modelo y migraciones de carnés, estados e historial acordados. | API de personas, una vez acordado el contrato común de datos. |
