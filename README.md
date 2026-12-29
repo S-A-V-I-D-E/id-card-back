@@ -107,6 +107,7 @@ de carnés si esas tareas no forman parte del requerimiento.
 
 Las bitácoras se mantienen separadas por frente:
 
+- Base de datos (Marlon): [`DOCs/bitácora Marlon DB.md`](DOCs/bit%C3%A1cora%20Marlon%20DB.md).
 - Backend: [`DOCs/Backend_Docs/bitacora-backend.md`](DOCs/Backend_Docs/bitacora-backend.md).
 - Frontend: [`DOCs/Frontend_Docs/bitacora-frontend.md`](DOCs/Frontend_Docs/bitacora-frontend.md).
 
