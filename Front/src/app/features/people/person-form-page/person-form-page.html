@@ -1,0 +1,65 @@
+<div class="page-heading">
+  <a class="back-link" routerLink="/personas">← Volver a personas</a>
+  <div class="eyebrow">PERSONAS</div>
+  <h1>{{ isEditing ? 'Editar persona' : 'Registrar persona' }}</h1>
+  <p>Completa la información del perfil. Los campos reflejan el wireframe del PMV.</p>
+</div>
+<form class="form-panel" (ngSubmit)="save()">
+  <div class="form-grid">
+    <label
+      >Tipo de documento
+      <select name="tipoDocumentoId" [(ngModel)]="draft.tipoDocumentoId">
+        @for (item of store.tiposDocumento; track item.id) {
+          <option [value]="item.id">{{ item.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label
+      >Número de documento
+      <input name="numeroDocumento" [(ngModel)]="draft.numeroDocumento" autocomplete="off" />
+    </label>
+    <label
+      >Nombres
+      <input name="nombres" [(ngModel)]="draft.nombres" />
+    </label>
+    <label
+      >Apellidos
+      <input name="apellidos" [(ngModel)]="draft.apellidos" />
+    </label>
+    <label
+      >Correo
+      <input name="correo" type="email" [(ngModel)]="draft.correo" />
+    </label>
+    <label
+      >Código institucional
+      <input name="codigoInstitucional" [(ngModel)]="draft.codigoInstitucional" />
+    </label>
+    <label
+      >Tipo de persona
+      <select name="tipoPersonaId" [(ngModel)]="draft.tipoPersonaId">
+        @for (item of store.tiposPersona; track item.id) {
+          <option [value]="item.id">{{ item.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label
+      >Programa/dependencia
+      <select name="programaId" [(ngModel)]="draft.programaId">
+        @for (item of store.dependencias; track item.id) {
+          <option [value]="item.id">{{ item.nombre }}</option>
+        }
+      </select>
+    </label>
+    <label class="active-field"
+      ><span>Activo</span><input name="activo" type="checkbox" [(ngModel)]="draft.activo"
+    /></label>
+  </div>
+  <p class="form-note">
+    <span>i</span> IDs y catálogos son de demostración; obligatoriedad y constraints no están
+    definidos en el ER.
+  </p>
+  <div class="form-actions">
+    <a class="button button-outline" routerLink="/personas">Cancelar</a
+    ><button class="button button-primary" type="submit">Guardar y continuar a foto</button>
+  </div>
+</form>

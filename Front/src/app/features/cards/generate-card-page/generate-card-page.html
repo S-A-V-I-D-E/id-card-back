@@ -1,0 +1,58 @@
+<div class="page-heading">
+  <a class="back-link" routerLink="/personas">← Volver a personas</a>
+  <div class="eyebrow">RFRT-006 · EMISIÓN</div>
+  <h1>Preparar carné</h1>
+  <p>Revisa los datos antes de crear un registro de demostración.</p>
+</div>
+@if (person) {
+  <section class="generation-layout">
+    <article class="panel person-summary">
+      <div class="person-avatar">{{ store.personName(person).slice(0, 1) }}</div>
+      <div>
+        <span class="eyebrow">PERSONA</span>
+        <h2>{{ store.personName(person) }}</h2>
+        <p>{{ store.documentTypeName(person.tipoDocumentoId) }} · {{ person.numeroDocumento }}</p>
+      </div>
+      <dl>
+        <div>
+          <dt>Tipo de persona</dt>
+          <dd>{{ store.personTypeName(person.tipoPersonaId) }}</dd>
+        </div>
+        <div>
+          <dt>Dependencia</dt>
+          <dd>{{ store.dependencyName(person.programaId) }}</dd>
+        </div>
+        <div>
+          <dt>Fotografía</dt>
+          <dd>{{ person.fotoUrl ? 'Disponible en demo' : 'Pendiente' }}</dd>
+        </div>
+      </dl>
+    </article>
+    <article class="panel configuration">
+      <span class="eyebrow">CONFIGURACIÓN PMV</span>
+      <h2>Plantilla fija</h2>
+      <div class="config-row">
+        <span>Plantilla</span><strong>Institucional · demostración</strong>
+      </div>
+      <div class="config-row"><span>Emisión</span><strong>29 dic 2026 · simulada</strong></div>
+      <div class="config-row"><span>Vencimiento</span><strong>29 dic 2027 · simulada</strong></div>
+      <p class="notice">
+        Fechas, vigencia y código son de ejemplo. El identificador RF-009 sigue pendiente y la regla
+        real de vigencia debe mapearse a TIPOS_PERSONA.vigencia_meses.
+      </p>
+      @if (message) {
+        <p class="form-error" role="alert">{{ message }}</p>
+      }
+      <div class="action-row">
+        <a class="button button-outline" routerLink="/personas">Cancelar</a
+        ><button class="button button-primary" type="button" (click)="generate()">
+          Generar en demo
+        </button>
+      </div>
+    </article>
+  </section>
+} @else {
+  <section class="panel missing">
+    No se encontró a la persona. <a routerLink="/personas">Volver al directorio</a>
+  </section>
+}

@@ -1,0 +1,56 @@
+<div class="page-heading">
+  <a class="back-link" routerLink="/carnets">← Volver a carnés</a>
+  <div class="eyebrow">RFRT-007 · VISTA PREVIA</div>
+  <h1>Vista previa del carné</h1>
+  <p>Representación visual de ejemplo; no es un documento oficial.</p>
+</div>
+@if (card) {
+  <section class="preview-layout">
+    <article class="id-card">
+      <div class="card-top">
+        <span class="institution-mark">ID</span
+        ><span>INSTITUCIÓN<br /><strong>IDENTIFICACIÓN</strong></span
+        ><span class="card-chip">DEMO</span>
+      </div>
+      <div class="card-main">
+        <div class="photo">{{ card.personName.slice(0, 1) }}</div>
+        <div class="identity">
+          <span class="card-type">{{ card.personType }}</span>
+          <h2>{{ card.personName }}</h2>
+          <p>Documento {{ card.documentNumber }}</p>
+          <p class="identifier">{{ card.id }}</p>
+        </div>
+      </div>
+      <div class="card-bottom">
+        <span
+          >EMISIÓN<strong>{{ card.issuedAt }}</strong></span
+        ><span
+          >VENCE<strong>{{ card.expiresAt }}</strong></span
+        ><span class="status">{{ card.status }}</span>
+      </div>
+    </article>
+    <aside class="preview-info">
+      <span class="eyebrow">REGISTRO DE DEMOSTRACIÓN</span>
+      <h2>{{ card.id }}</h2>
+      <p>
+        Este código solo existe en memoria; su papel como identificador de RF-009 sigue pendiente.
+      </p>
+      <div class="info-row">
+        <span>Persona</span><strong>{{ card.personName }}</strong>
+      </div>
+      <div class="info-row">
+        <span>Estado simulado</span><strong>{{ card.status }}</strong>
+      </div>
+      <button class="button button-primary" type="button" (click)="explainDownload()">
+        Descargar carné
+      </button>
+      @if (notice) {
+        <p class="notice" role="status">{{ notice }}</p>
+      }
+    </aside>
+  </section>
+} @else {
+  <section class="missing">
+    No se encontró el carné en esta sesión de demostración. <a routerLink="/carnets">Ver carnés</a>
+  </section>
+}

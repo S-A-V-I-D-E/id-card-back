@@ -1,9 +1,11 @@
 import { Module } from '@nestjs/common';
+import { DatabaseModule } from '../../database/database.module';
 import { PersonController } from './person.controller';
 import { PersonService } from './person.service';
 
 @Module({
+  imports: [DatabaseModule],
   controllers: [PersonController],
-  providers: [PersonService]
+  providers: [PersonService],
 })
 export class PersonModule {}

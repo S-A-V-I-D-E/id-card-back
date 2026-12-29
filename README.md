@@ -1,8 +1,9 @@
 # Guía de trabajo del PMV
 
-Este repositorio contiene el backend, la base de datos y la documentación del
+Este repositorio contiene el frontend Angular (`Front/`), el backend NestJS
+(`Back/`), los artefactos de base de datos (`DB/`) y la documentación del
 sistema de carnetización. Este README explica cómo organizar el trabajo antes
-de empezar a implementar los requerimientos.
+de implementar los requerimientos.
 
 ## Alcance y responsables
 
@@ -104,11 +105,16 @@ de carnés si esas tareas no forman parte del requerimiento.
 
 ## Documentación de trabajo
 
-La bitácora diaria se lleva en
-[`DOCs/Aca_va_la_documentacion.md`](DOCs/Aca_va_la_documentacion.md). Agreguen
-una entrada por cada día de trabajo usando su plantilla: fecha, resumen de cosas
+Las bitácoras se mantienen separadas por frente:
+
+- Base de datos (Marlon): [`DOCs/bitácora Marlon DB.md`](DOCs/bit%C3%A1cora%20Marlon%20DB.md).
+- Backend: [`DOCs/Backend_Docs/bitacora-backend.md`](DOCs/Backend_Docs/bitacora-backend.md).
+- Frontend: [`DOCs/Frontend_Docs/bitacora-frontend.md`](DOCs/Frontend_Docs/bitacora-frontend.md).
+
+Agreguen una entrada por cada día de trabajo: fecha, resumen de cosas
 importantes, decisiones importantes, avances y pendientes; observaciones es
-opcional.
+opcional. El prototipo Angular se ejecuta desde `Front/`; su guía y comandos
+están en [`Front/README.md`](Front/README.md).
 
 Documenten decisiones que afecten a otros frentes en la Issue correspondiente
 además de la bitácora, para que el contrato técnico no quede solo en notas

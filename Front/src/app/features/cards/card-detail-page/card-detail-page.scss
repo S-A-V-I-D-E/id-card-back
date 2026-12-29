@@ -1,0 +1,151 @@
+.page-heading {
+  margin-bottom: 22px;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #387663;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+.eyebrow {
+  color: #6a8479;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+h1 {
+  margin: 8px 0 7px;
+  color: #1e3546;
+  font-size: 27px;
+  letter-spacing: -0.04em;
+}
+.page-heading p {
+  margin: 0;
+  color: #7d8b94;
+  font-size: 12px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 0.7fr);
+  gap: 15px;
+  align-items: start;
+}
+.panel {
+  padding: 19px;
+  border: 1px solid #e7ecef;
+  border-radius: 10px;
+  background: #fff;
+}
+.panel h2 {
+  margin: 8px 0 17px;
+  color: #304757;
+  font-size: 15px;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #edf0f2;
+  color: #849098;
+  font-size: 10px;
+}
+.detail-row strong {
+  color: #4b606c;
+  text-align: right;
+}
+.status-pill {
+  padding: 4px 7px;
+  border-radius: 14px;
+  font-size: 9px;
+  font-weight: 700;
+}
+.status-pill.activo {
+  background: #e6f4eb;
+  color: #3a795a;
+}
+.status-pill.vencido {
+  background: #fbf0e2;
+  color: #9a6d31;
+}
+.status-pill.inactivo {
+  background: #eef0f2;
+  color: #697780;
+}
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.button {
+  display: inline-flex;
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  text-decoration: none;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button-primary {
+  background: #146b5d;
+  color: #fff;
+}
+.button-outline {
+  border: 1px solid #dfe6e9;
+  background: #fff;
+  color: #576b77;
+}
+.status-form {
+  display: grid;
+  gap: 12px;
+}
+.status-form h2 {
+  margin: -4px 0 0;
+}
+.status-form label {
+  display: grid;
+  gap: 7px;
+  color: #526671;
+  font-size: 10px;
+  font-weight: 700;
+}
+.status-form select,
+.status-form textarea {
+  padding: 10px;
+  border: 1px solid #dfe6e9;
+  border-radius: 6px;
+  color: #4a606b;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  resize: vertical;
+}
+.notice {
+  margin: 0;
+  color: #8a8268;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.success-message {
+  margin: 0;
+  color: #35735e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.missing {
+  color: #637681;
+  font-size: 12px;
+}
+.missing a {
+  color: #28725f;
+}
+@media (max-width: 680px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
