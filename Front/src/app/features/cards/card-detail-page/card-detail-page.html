@@ -1,0 +1,72 @@
+<div class="page-heading">
+  <a class="back-link" routerLink="/carnets">← Volver a carnés</a>
+  <div class="eyebrow">RFRT-009 · DETALLE</div>
+  <h1>Detalle del carné</h1>
+  <p>Revisa la información o prueba una transición local de estado.</p>
+</div>
+@if (card) {
+  <section class="detail-grid">
+    <article class="panel details">
+      <span class="eyebrow">CÓDIGO DE CARNÉ (DEMO)</span>
+      <h2>{{ card.id }}</h2>
+      <div class="detail-row">
+        <span>Persona</span><strong>{{ card.personName }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Documento</span><strong>{{ card.documentNumber }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Tipo</span><strong>{{ card.personType }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Estado actual</span
+        ><span class="status-pill" [class]="card.status.toLowerCase()">{{ card.status }}</span>
+      </div>
+      <div class="detail-row">
+        <span>Emisión</span><strong>{{ card.issuedAt }}</strong>
+      </div>
+      <div class="detail-row">
+        <span>Vencimiento</span><strong>{{ card.expiresAt }}</strong>
+      </div>
+      <div class="detail-actions">
+        <a class="button button-outline" [routerLink]="['/carnets', card.id, 'vista-previa']"
+          >Vista previa</a
+        ><a class="button button-primary" [routerLink]="['/carnets', card.id, 'vista-previa']"
+          >Descargar (demo)</a
+        >
+      </div>
+    </article>
+    <article class="panel status-form">
+      <span class="eyebrow">CAMBIO SIMULADO</span>
+      <h2>Cambiar estado</h2>
+      <label
+        >Nuevo estado<select name="status" [(ngModel)]="selectedStatus">
+          <option value="Activo">Activo</option>
+          <option value="Inactivo">Inactivo</option>
+          <option value="Vencido">Vencido</option>
+        </select></label
+      >
+      <label
+        >Motivo<textarea
+          name="reason"
+          rows="3"
+          [(ngModel)]="reason"
+          placeholder="Escribe un motivo de demostración..."
+        ></textarea>
+      </label>
+      <p class="notice">
+        No se validan transiciones ni permisos reales. No se crea un evento de historial.
+      </p>
+      @if (message) {
+        <p class="success-message" role="status">{{ message }}</p>
+      }
+      <button class="button button-primary" type="button" (click)="updateStatus()">
+        Aplicar en demo
+      </button>
+    </article>
+  </section>
+} @else {
+  <section class="panel missing">
+    No se encontró el carné en memoria. <a routerLink="/carnets">Volver a la lista</a>
+  </section>
+}

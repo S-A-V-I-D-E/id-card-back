@@ -1,0 +1,38 @@
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/inicio" aria-label="Ir al inicio">
+      <span class="brand-mark">ID</span>
+      <span><strong>Identidad</strong><small>Panel institucional</small></span>
+    </a>
+    <p class="nav-caption">MENÚ PRINCIPAL</p>
+    <nav aria-label="Navegación principal">
+      <a routerLink="/inicio" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
+        >⌂ <span>Inicio</span></a
+      >
+      <a routerLink="/personas" routerLinkActive="active">♙ <span>Personas</span></a>
+      <a routerLink="/carnets" routerLinkActive="active">▣ <span>Carnés</span></a>
+    </nav>
+    <div class="sidebar-note">
+      <span class="demo-dot"></span>
+      <span><strong>Modo demostración</strong><small>Los cambios son temporales</small></span>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="mobile-brand"><span class="brand-mark">ID</span><strong>Identidad</strong></div>
+      <div class="topbar-spacer"></div>
+      <span class="prototype-tag">PROTOTIPO PMV</span>
+      <div class="user-menu">
+        <span class="avatar">OP</span><span>{{ store.currentUser() ?? 'Demo PMV' }}</span>
+      </div>
+      <button class="button button-quiet button-small" type="button" (click)="logout()">
+        Salir
+      </button>
+    </header>
+    <main class="page-content"><router-outlet /></main>
+    <footer class="page-footer">
+      Prototipo Angular · Sin conexión con el backend ni persistencia en base de datos
+    </footer>
+  </div>
+</div>

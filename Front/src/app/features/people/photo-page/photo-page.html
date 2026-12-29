@@ -1,0 +1,44 @@
+<div class="page-heading">
+  <a class="back-link" routerLink="/personas">← Volver a personas</a>
+  <div class="eyebrow">RFRT-004 · FOTOGRAFÍA</div>
+  <h1>Fotografía de {{ personName }}</h1>
+  <p>Selecciona una imagen para ver cómo se integraría al perfil.</p>
+</div>
+@if (person) {
+  <section class="photo-panel">
+    <div class="preview-frame">
+      @if (previewUrl) {
+        <img [src]="previewUrl" alt="Vista previa de la fotografía seleccionada" />
+      } @else {
+        <div class="empty-photo">
+          <span>♙</span><strong>Sin fotografía</strong><small>La vista previa aparecerá aquí</small>
+        </div>
+      }
+    </div>
+    <div class="photo-controls">
+      <span class="eyebrow">ARCHIVO DE IMAGEN</span>
+      <h2>Vista previa</h2>
+      <p>
+        La validación de formatos, dimensiones y peso máximo está pendiente del contrato de carga.
+      </p>
+      <label class="file-picker"
+        >Elegir imagen<input type="file" accept="image/*" (change)="choosePhoto($event)"
+      /></label>
+      <p class="hint">Solo se procesa una URL temporal en el navegador; no se envía al backend.</p>
+      @if (message) {
+        <p class="status-message" role="status">{{ message }}</p>
+      }
+      <div class="photo-actions">
+        <a class="button button-outline" routerLink="/personas">Volver</a
+        ><button class="button button-primary" type="button" (click)="savePhoto()">
+          Guardar en demo
+        </button>
+      </div>
+    </div>
+  </section>
+} @else {
+  <section class="empty-panel">
+    No se encontró esta persona en los datos de demostración.
+    <a routerLink="/personas">Ir al directorio</a>
+  </section>
+}

@@ -1,0 +1,151 @@
+.page-heading {
+  margin-bottom: 22px;
+}
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #387663;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+.eyebrow {
+  color: #6a8479;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+h1 {
+  margin: 8px 0 7px;
+  color: #1e3546;
+  font-size: 27px;
+  letter-spacing: -0.04em;
+}
+.page-heading p {
+  margin: 0;
+  color: #7d8b94;
+  font-size: 12px;
+}
+.generation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 0.9fr);
+  gap: 15px;
+}
+.panel {
+  padding: 21px;
+  border: 1px solid #e7ecef;
+  border-radius: 10px;
+  background: #fff;
+}
+.person-summary {
+  display: grid;
+  grid-template-columns: 43px 1fr;
+  gap: 13px;
+  align-content: start;
+}
+.person-avatar {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef4f1;
+  color: #347562;
+  font-size: 17px;
+  font-weight: 700;
+}
+.person-summary h2,
+.configuration h2 {
+  margin: 7px 0;
+  color: #304757;
+  font-size: 15px;
+}
+.person-summary p {
+  margin: 0;
+  color: #819098;
+  font-size: 11px;
+}
+dl {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 13px;
+  margin: 14px 0 0;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #eff2f3;
+  padding-top: 12px;
+}
+dt {
+  color: #859198;
+  font-size: 10px;
+}
+dd {
+  margin: 0;
+  color: #455b68;
+  font-size: 10px;
+  text-align: right;
+}
+.config-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid #eff2f3;
+  color: #849098;
+  font-size: 10px;
+}
+.config-row strong {
+  color: #435b68;
+  text-align: right;
+}
+.notice {
+  margin: 7px 0 17px;
+  padding: 10px;
+  border-radius: 6px;
+  background: #f7f8f3;
+  color: #808574;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.action-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.button {
+  border: 0;
+  border-radius: 6px;
+  padding: 10px 12px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button-primary {
+  background: #146b5d;
+  color: #fff;
+}
+.button-outline {
+  border: 1px solid #dfe6e9;
+  background: #fff;
+  color: #576b77;
+}
+.form-error {
+  color: #a03434;
+  font-size: 11px;
+}
+.missing {
+  color: #637681;
+  font-size: 12px;
+}
+.missing a {
+  color: #28725f;
+}
+@media (max-width: 700px) {
+  .generation-layout {
+    grid-template-columns: 1fr;
+  }
+}

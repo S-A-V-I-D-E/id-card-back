@@ -1,0 +1,45 @@
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">INICIO</div>
+    <h1>Panel principal</h1>
+    <p>Un resumen sencillo para comenzar a gestionar personas y carnés.</p>
+  </div>
+</div>
+<section class="welcome-card">
+  <div>
+    <div class="eyebrow light">ESPACIO DE TRABAJO</div>
+    <h2>Hola, {{ store.currentUser() ?? 'Demo PMV' }}</h2>
+    <p>
+      Este prototipo usa datos locales de demostración. Ningún cambio se guarda en una base de
+      datos.
+    </p>
+  </div>
+  <span class="welcome-icon">✦</span>
+</section>
+<div class="section-title">
+  <div>
+    <h2>Accesos rápidos</h2>
+    <p>Continúa con una de las áreas del sistema.</p>
+  </div>
+</div>
+<section class="quick-grid">
+  <a class="quick-card" routerLink="/personas"
+    ><span class="quick-icon people-icon">♙</span
+    ><span class="quick-content"
+      ><strong>Personas</strong><small>Consultar, registrar y editar perfiles.</small></span
+    ><span class="arrow">→</span></a
+  >
+  <a class="quick-card" routerLink="/carnets"
+    ><span class="quick-icon card-icon">▣</span
+    ><span class="quick-content"
+      ><strong>Carnés</strong><small>Revisar carnés y explorar acciones.</small></span
+    ><span class="arrow">→</span></a
+  >
+</section>
+<section class="demo-callout">
+  <span class="callout-mark">i</span>
+  <p>
+    <strong>Prototipo independiente</strong><br />Las pantallas se pueden recorrer sin NestJS ni
+    PostgreSQL. Las operaciones son simuladas y se reinician al recargar la página.
+  </p>
+</section>

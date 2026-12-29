@@ -1,0 +1,72 @@
+<div class="page-heading">
+  <div class="eyebrow">CARNÉS</div>
+  <h1>Carnés emitidos</h1>
+  <p>Consulta registros simulados de esta sesión.</p>
+</div>
+<section class="panel">
+  <div class="panel-toolbar">
+    <label class="search-box"
+      ><span>⌕</span
+      ><input
+        aria-label="Buscar carné"
+        placeholder="Buscar por código, persona o documento..."
+        [(ngModel)]="searchTerm"
+    /></label>
+    <label class="filter-label"
+      >Estado
+      <select aria-label="Filtrar por estado" [(ngModel)]="statusFilter">
+        <option value="Todos">Todos</option>
+        <option value="Activo">Activo</option>
+        <option value="Inactivo">Inactivo</option>
+        <option value="Vencido">Vencido</option>
+      </select></label
+    >
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>CÓDIGO</th>
+          <th>PERSONA</th>
+          <th>TIPO</th>
+          <th>ESTADO</th>
+          <th>VIGENCIA</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (card of filteredCards; track card.id) {
+          <tr>
+            <td>
+              <strong class="code">{{ card.id }}</strong>
+            </td>
+            <td>
+              <strong class="person-name">{{ card.personName }}</strong
+              ><small class="cell-sub">{{ card.documentNumber }}</small>
+            </td>
+            <td>{{ card.personType }}</td>
+            <td>
+              <span class="status-pill" [class]="card.status.toLowerCase()">{{ card.status }}</span>
+            </td>
+            <td>
+              {{ card.issuedAt }}<small class="cell-sub">Hasta {{ card.expiresAt }}</small>
+            </td>
+            <td>
+              <div class="row-actions">
+                <a [routerLink]="['/carnets', card.id]">Detalle</a
+                ><a [routerLink]="['/carnets', card.id, 'vista-previa']">Vista previa</a>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="empty-state" colspan="6">No hay carnés que coincidan con los filtros.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="panel-foot">
+    Una persona puede tener varios carnés. Códigos y fechas son datos de demostración.
+  </div>
+</section>

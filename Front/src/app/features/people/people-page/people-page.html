@@ -1,0 +1,68 @@
+<div class="page-heading heading-row">
+  <div>
+    <div class="eyebrow">DIRECTORIO</div>
+    <h1>Personas</h1>
+    <p>Consulta perfiles y prepara sus carnés.</p>
+  </div>
+  <a class="button button-primary" routerLink="/personas/nueva">＋ Nueva persona</a>
+</div>
+<section class="panel">
+  <div class="panel-toolbar">
+    <label class="search-box"
+      ><span>⌕</span
+      ><input
+        aria-label="Buscar persona"
+        placeholder="Buscar por nombre, documento o tipo..."
+        [(ngModel)]="searchTerm"
+    /></label>
+    <span class="result-count">{{ filteredPeople.length }} registros de demostración</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>PERSONA</th>
+          <th>DOCUMENTO</th>
+          <th>TIPO</th>
+          <th>DEPENDENCIA</th>
+          <th>ACCIONES</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (person of filteredPeople; track person.id) {
+          <tr>
+            <td>
+              <div class="person-cell">
+                <span class="person-avatar">{{ store.personName(person).slice(0, 1) }}</span><span
+                  ><strong>{{ store.personName(person) }}</strong
+                  ><small>{{ person.correo }}</small
+                  ><small class="cell-sub">Código: {{ person.codigoInstitucional }}</small></span
+                >
+              </div>
+            </td>
+            <td>
+              {{ store.documentTypeName(person.tipoDocumentoId)
+              }}<small class="cell-sub">{{ person.numeroDocumento }}</small>
+            </td>
+            <td>
+              <span class="type-pill">{{ store.personTypeName(person.tipoPersonaId) }}</span>
+            </td>
+            <td>{{ store.dependencyName(person.programaId) }}</td>
+            <td>
+              <div class="row-actions">
+                <a [routerLink]="['/personas', person.id, 'editar']">Editar</a
+                ><a [routerLink]="['/personas', person.id, 'foto']">Foto</a
+                ><a [routerLink]="['/personas', person.id, 'carnet']">Carné</a>
+              </div>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="empty-state" colspan="5">No hay personas que coincidan con la búsqueda.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  <div class="panel-foot">Los registros se mantienen solo en memoria durante esta sesión.</div>
+</section>
